@@ -1,0 +1,14 @@
+<!doctype html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${book.id == 0} ? #{form.add} : #{edit}"></title><link rel="stylesheet" href="/css/books.css"></head>
+<body><header th:replace="~{fragments/header :: header}"></header>
+<form class="panel" th:object="${book}" th:action="${book.id == 0} ? @{/books/add} : @{/books/{id}/edit(id=${book.id})}" method="post">
+  <h1 th:text="${book.id == 0} ? #{form.add} : #{edit}"></h1>
+  <input type="hidden" th:field="*{id}">
+  <label><span th:text="#{title}"></span><input th:field="*{title}" required maxlength="160"></label>
+  <label><span th:text="#{author}"></span><input th:field="*{author}" required maxlength="100"></label>
+  <label><span th:text="#{year}"></span><input type="number" th:field="*{year}" min="1" required></label>
+  <button th:text="#{save}"></button>
+</form>
+</body></html>
