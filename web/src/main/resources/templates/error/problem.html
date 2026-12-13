@@ -1,0 +1,7 @@
+<!doctype html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="#{reviews}"></title><link rel="stylesheet" href="/css/books.css"></head>
+<body><header th:replace="~{fragments/header :: header}"></header>
+<h1>Помилка введення</h1><p th:text="${problem}"></p>
+</body></html>
