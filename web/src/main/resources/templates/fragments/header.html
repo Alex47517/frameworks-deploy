@@ -1,0 +1,8 @@
+<header th:fragment="header">
+  <a th:href="@{/books}" th:text="#{app}"></a>
+  <nav><a th:href="@{/books}" th:text="#{list}"></a>
+    <a th:if="${admin == true}" class="action" th:href="@{/books/add}" th:text="#{form.add}"></a>
+    <a th:if="${currentUser != null}" href="/comments" th:text="${currentUser}"></a>
+    <form th:if="${currentUser != null}" th:action="@{/logout}" method="post"><button th:text="#{exit}"></button></form>
+  </nav>
+</header>
