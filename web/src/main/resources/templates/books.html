@@ -1,0 +1,26 @@
+<!doctype html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="#{list}"></title><link rel="stylesheet" href="/css/books.css"></head>
+<body><header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="#{list}"></h1>
+<form class="row" th:action="@{/books}" method="get">
+  <input name="q" th:value="${q}" th:placeholder="#{query}" maxlength="200">
+  <button th:text="#{search}"></button>
+</form>
+<p th:if="${#lists.isEmpty(books)}" th:text="#{empty}"></p>
+<article th:each="b : ${books}">
+  <strong><a th:href="@{/books/{id}(id=${b.id})}" th:text="${b.title}"></a></strong>
+  <span th:text="|${b.author} · ${b.year}|"></span>
+  <div class="row" th:if="${admin}">
+    <a th:href="@{/books/{id}/edit(id=${b.id})}" th:text="#{edit}"></a>
+    <form method="post" th:action="@{/books/{id}/delete(id=${b.id})}">
+      <button class="danger" th:text="#{delete}"></button>
+    </form>
+  </div>
+</article>
+<nav>
+  <a th:if="${page > 1}" th:href="@{/books(page=${page - 1},q=${q})}" th:text="#{prev}"></a>
+  <a th:if="${more}" th:href="@{/books(page=${page + 1},q=${q})}" th:text="#{next}"></a>
+</nav>
+</body></html>
