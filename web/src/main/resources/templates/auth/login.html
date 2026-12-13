@@ -1,0 +1,19 @@
+<!doctype html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="#{login}"></title><link rel="stylesheet" href="/css/books.css"></head>
+<body><header th:replace="~{fragments/header :: header}"></header>
+<form class="panel" th:action="@{/login}" method="post">
+  <h1 th:text="#{login}"></h1>
+  <p class="warn" th:if="${invalid}">Перевірте логін і пароль або змініть зайнятий логін.</p>
+  <p th:if="${param.registered}">Обліковий запис активовано.</p>
+  <p th:if="${param.logout}">Ви вийшли з облікового запису.</p>
+  <p th:if="${param.sent}">Перевірте пошту для підтвердження.</p>
+  <p class="warn" th:if="${param.mailError}">Лист не надіслано.</p>
+  <p class="warn" th:if="${param.error}">Помилка входу або підтвердження.</p>
+  <label>Логін<input name="username" minlength="3" maxlength="40" required></label>
+  <label>Пароль<input type="password" name="password" minlength="8" required></label>
+
+  <nav><button th:text="#{login}"></button><a href="/register" th:text="#{register}"></a></nav>
+</form>
+</body></html>
