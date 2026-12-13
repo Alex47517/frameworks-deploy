@@ -1,0 +1,40 @@
+<!doctype html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="#{reviews}"></title><link rel="stylesheet" href="/css/books.css"></head>
+<body><header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="${book.title}"></h1>
+<p th:text="|${book.author} · ${book.year}|"></p>
+<h2 th:text="#{reviews}"></h2>
+<article th:each="c : ${comments}">
+  <a th:href="@{/users/{id}/comments(id=${c.userId})}" th:text="${c.author}"></a>
+  <span th:unless="${admin}" th:text="${c.text}"></span>
+  <form th:if="${admin}" method="post" th:action="@{/comments/edit}" class="row">
+    <input type="hidden" name="bookId" th:value="${book.id}">
+    <input type="hidden" name="commentId" th:value="${c.id}">
+    <input name="text" required maxlength="2000" th:value="${c.text}" aria-label="Відгук">
+    <button th:text="#{save}"></button>
+  </form>
+  <form th:if="${admin}" method="post" th:action="@{/comments/delete}" class="remove">
+    <input type="hidden" name="bookId" th:value="${c.bookId}">
+    <input type="hidden" name="commentId" th:value="${c.id}">
+    <input type="hidden" name="createdAt" th:value="${c.createdAt}">
+    <button class="danger" th:text="#{delete}"></button>
+  </form>
+</article>
+<p id="message" class="warn" role="alert"></p>
+<script>
+document.querySelectorAll('.remove').forEach(form => form.onsubmit = async event => {
+  event.preventDefault();
+  const response = await fetch(form.action, {method:'POST', body:new URLSearchParams(new FormData(form))});
+  if (response.status === 204) location.reload();
+  else document.querySelector('#message').textContent = (await response.json()).error;
+});
+</script>
+<form th:if="${admin}" class="row" th:action="@{/comments}" method="post">
+  <input type="hidden" name="bookId" th:value="${book.id}">
+
+  <input name="text" th:placeholder="#{text}" maxlength="2000" required>
+  <button th:text="#{send}"></button>
+</form>
+</body></html>
