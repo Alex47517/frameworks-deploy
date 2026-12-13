@@ -1,0 +1,12 @@
+<!doctype html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="#{by}"></title><link rel="stylesheet" href="/css/books.css"></head>
+<body><header th:replace="~{fragments/header :: header}"></header>
+<h1 th:text="|#{by}: ${username}|"></h1>
+<article th:each="c : ${comments}">
+  <div><a th:href="@{/books/{id}(id=${c.bookId})}" th:text="${c.bookTitle}"></a>
+    <p th:text="${c.text}"></p></div>
+  <small th:text="${#temporals.format(c.createdAt, 'dd.MM.yyyy HH:mm', 'Europe/Kyiv')}"></small>
+</article>
+</body></html>
